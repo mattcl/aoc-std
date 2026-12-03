@@ -65,6 +65,10 @@ impl<const N: usize> BitSet<N> {
             .sum()
     }
 
+    pub fn is_empty(&self) -> bool {
+        self.bits.iter().all(|bucket| *bucket == 0)
+    }
+
     pub fn next_beyond(&self, idx: usize) -> Option<usize> {
         let mut bucket = idx >> 6;
         let shift = (idx & MASK) + 1;
