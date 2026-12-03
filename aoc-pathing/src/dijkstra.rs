@@ -111,7 +111,7 @@ where
 /// * `edges` returns a list of edges (neighbors) for a given node paired with
 ///   the costs of moving to each neighbor.
 /// * `stop` is given the current node and returns `true` if we should stop
-///    searching (we've found the desired end point).
+///   searching (we've found the desired end point).
 pub fn dijkstra<N, C, E, I, S>(start: &N, edges: &mut E, stop: &mut S) -> DijkstraResult<N, C>
 where
     N: Clone + Eq + Hash,
@@ -229,7 +229,7 @@ where
 /// * `edges` returns a list of edges (neighbors) for a given node paired with
 ///   the costs of moving to each neighbor.
 /// * `stop` is given the current node and returns `true` if we should stop
-///    searching (we've found the desired end point).
+///   searching (we've found the desired end point).
 pub fn bucket_dijkstra<N, E, I, S>(
     start: &N,
     edges: &mut E,

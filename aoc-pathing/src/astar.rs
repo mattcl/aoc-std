@@ -111,7 +111,7 @@ where
 /// * `edges` returns a list of edges (neighbors) for a given node paired with
 ///   the costs of moving to each neighbor and the heuristic value.
 /// * `stop` is given the current node and returns `true` if we should stop
-///    searching (we've found the desired end point).
+///   searching (we've found the desired end point).
 pub fn astar<N, C, E, I, S>(start: &N, edges: &mut E, stop: &mut S) -> AStarResult<N, C>
 where
     N: Clone + Eq + Hash,

@@ -115,6 +115,13 @@ impl<const N: usize> BitSet<N> {
             index: usize::MAX,
         }
     }
+
+    pub fn iter_beyond(&self, idx: usize) -> BitSetIter<N> {
+        BitSetIter {
+            set: *self,
+            index: idx,
+        }
+    }
 }
 
 impl<const N: usize> Default for BitSet<N> {

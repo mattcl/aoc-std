@@ -11,6 +11,4 @@ rust-version.workspace = true
 [dependencies]
 aoc-directions = { path = "../aoc-directions", version = "0.2", registry = "ancalagon" }
 num = { workspace = true }
-serde = { workspace = true }
-serde_json = { workspace = true }
 thiserror = { workspace = true }
