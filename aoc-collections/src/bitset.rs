@@ -74,8 +74,11 @@ impl<const N: usize> BitSet<N> {
         let shift = (idx & MASK) + 1;
 
         if bucket < N && shift < 64 {
-            let v = (self.bits[bucket] >> shift).trailing_zeros();
-            if v != 64 {
+            // let v = (self.bits[bucket] >> shift).trailing_zeros();
+            // if v != 64 {
+            //     return Some(bucket * 64 + shift + v as usize);
+            // }
+            if let Some(v) = (self.bits[bucket] >> shift).lowest_one() {
                 return Some(bucket * 64 + shift + v as usize);
             }
         }
@@ -83,7 +86,8 @@ impl<const N: usize> BitSet<N> {
 
         while bucket < N {
             if self.bits[bucket] > 0 {
-                return Some(bucket * 64 + self.bits[bucket].trailing_zeros() as usize);
+                // return Some(bucket * 64 + self.bits[bucket].trailing_zeros() as usize);
+                return Some(bucket * 64 + self.bits[bucket].lowest_one().expect("this must exist") as usize);
             }
             bucket += 1;
         }
