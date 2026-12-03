@@ -109,16 +109,23 @@ impl<const N: usize> BitSet<N> {
         None
     }
 
-    pub fn iter(&self) -> BitSetIter<N> {
+    pub fn iter(&self) -> BitSetIter<'_, N> {
         BitSetIter {
+            set: self,
+            index: usize::MAX,
+        }
+    }
+
+    pub fn iter_owned(&self) -> BitSetIterOwned<N> {
+        BitSetIterOwned {
             set: *self,
             index: usize::MAX,
         }
     }
 
-    pub fn iter_beyond(&self, idx: usize) -> BitSetIter<N> {
+    pub fn iter_beyond(&self, idx: usize) -> BitSetIter<'_, N> {
         BitSetIter {
-            set: *self,
+            set: self,
             index: idx,
         }
     }
@@ -455,12 +462,42 @@ macro_rules! impl_shifts {
 
 impl_shifts!(u8, u16, u32, u64, usize);
 
-pub struct BitSetIter<const N: usize> {
+pub struct BitSetIter<'a, const N: usize> {
+    set: &'a BitSet<N>,
+    index: usize,
+}
+
+impl<'a, const N: usize> Iterator for BitSetIter<'a, N> {
+    type Item = usize;
+
+    fn next(&mut self) -> Option<Self::Item> {
+        if self.index == usize::MAX {
+            self.index = 0;
+            if self.set.contains(0) {
+                return Some(0);
+            }
+        }
+
+        if self.index == N * 64 {
+            return None;
+        }
+
+        if let Some(v) = self.set.next_beyond(self.index) {
+            self.index = v;
+            Some(v)
+        } else {
+            self.index = N * 64;
+            None
+        }
+    }
+}
+
+pub struct BitSetIterOwned<const N: usize> {
     set: BitSet<N>,
     index: usize,
 }
 
-impl<const N: usize> Iterator for BitSetIter<N> {
+impl<const N: usize> Iterator for BitSetIterOwned<N> {
     type Item = usize;
 
     fn next(&mut self) -> Option<Self::Item> {
@@ -487,10 +524,10 @@ impl<const N: usize> Iterator for BitSetIter<N> {
 
 impl<const N: usize> IntoIterator for BitSet<N> {
     type Item = usize;
-    type IntoIter = BitSetIter<N>;
+    type IntoIter = BitSetIterOwned<N>;
 
     fn into_iter(self) -> Self::IntoIter {
-        self.iter()
+        self.iter_owned()
     }
 }
 
