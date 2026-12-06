@@ -60,7 +60,7 @@ where
     /// assert_eq!(p.x, 2_i64);
     /// assert_eq!(p.y, 3_i64);
     /// ```
-    pub fn new(x: T, y: T) -> Self {
+    pub const fn new(x: T, y: T) -> Self {
         Self { x, y }
     }
 
@@ -116,6 +116,38 @@ where
     /// ```
     pub fn reflect_y(&self) -> Self {
         Self::new(-self.x, self.y)
+    }
+
+    pub fn transformations(&self) -> [Self; 8] {
+        let x = self.x;
+        let y = self.y;
+        [
+            *self,             // original
+            Self::new(-x, y),  // y reflect
+            Self::new(x, -y),  // x reflect
+            Self::new(-x, -y), // xy reflect
+            Self::new(-y, x),  // rotate right 90
+            Self::new(y, x),   // rotate right 90, y reflect
+            Self::new(-y, -x), // rotate right 90, x reflect
+            Self::new(y, -x),  // rotate right 90, xy reflect
+        ]
+    }
+
+    // for undoing the above transformations
+    pub fn rev_transformations(&self) -> [Self; 8] {
+        let x = self.x;
+        let y = self.y;
+        [
+            *self,             // original
+            Self::new(-x, y),  // y reflect
+            Self::new(x, -y),  // x reflect
+            Self::new(-x, -y), // xy reflect
+
+            Self::new(y, -x),  // rotate right 90, xy reflect
+            Self::new(-y, -x), // rotate right 90, x reflect
+            Self::new(y, x),   // rotate right 90, y reflect
+            Self::new(-y, x),  // rotate right 90
+        ]
     }
 }
 
@@ -1000,7 +1032,7 @@ where
     /// assert_eq!(p.y, 3_i64);
     /// assert_eq!(p.z, 4_i64);
     /// ```
-    pub fn new(x: T, y: T, z: T) -> Self {
+    pub const fn new(x: T, y: T, z: T) -> Self {
         Self { x, y, z }
     }
 }
@@ -1231,7 +1263,7 @@ where
     T: Num + Bounded + Ord + PartialOrd + Copy + Default + Hash,
 {
     /// Make a new PointND from the given values.
-    pub fn new(values: [T; N]) -> Self {
+    pub const fn new(values: [T; N]) -> Self {
         Self(values)
     }
 }
@@ -1387,7 +1419,7 @@ pub struct Location {
 }
 
 impl Location {
-    pub fn new(row: usize, col: usize) -> Self {
+    pub const fn new(row: usize, col: usize) -> Self {
         Self { row, col }
     }
 
