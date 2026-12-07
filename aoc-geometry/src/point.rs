@@ -9,14 +9,14 @@ use std::{
     cmp::Ordering,
     hash::Hash,
     iter::Sum,
-    ops::{Add, AddAssign, Deref, DerefMut, Div, DivAssign, Mul, MulAssign, Sub, SubAssign},
+    ops::{Add, AddAssign, Deref, DerefMut, Div, DivAssign, Mul, MulAssign, Neg, Sub, SubAssign},
 };
 
 use aoc_directions::{
     BoundedCardinalNeighbors, BoundedOrdinalNeighbors, Cardinal, CardinalNeighbors, Direction,
     OrdinalNeighbors,
 };
-use num::{Bounded, Num, Signed};
+use num::{Bounded, Num, One, Signed, Zero};
 
 /// A colleciton of basic things that all "points" provide.
 pub trait AocPoint {
@@ -62,6 +62,10 @@ where
     /// ```
     pub const fn new(x: T, y: T) -> Self {
         Self { x, y }
+    }
+
+    pub const fn mono(v: T) -> Self {
+        Self { x: v, y: v }
     }
 
     /// Calculate the relative direction that `self` is from `other`.
@@ -142,12 +146,18 @@ where
             Self::new(-x, y),  // y reflect
             Self::new(x, -y),  // x reflect
             Self::new(-x, -y), // xy reflect
-
             Self::new(y, -x),  // rotate right 90, xy reflect
             Self::new(-y, -x), // rotate right 90, x reflect
             Self::new(y, x),   // rotate right 90, y reflect
             Self::new(-y, x),  // rotate right 90
         ]
+    }
+
+    pub fn abs(&self) -> Self {
+        Self {
+            x: self.x.abs(),
+            y: self.y.abs(),
+        }
     }
 }
 
@@ -157,6 +167,41 @@ where
 {
     fn from(value: (T, T)) -> Self {
         Self::new(value.0, value.1)
+    }
+}
+
+impl<T> Zero for Point2D<T>
+where
+    T: Num + Bounded + Ord + PartialOrd + Copy + Default + Hash,
+{
+    fn zero() -> Self {
+        Self::mono(T::zero())
+    }
+
+    fn is_zero(&self) -> bool {
+        self.x == T::zero() && self.y == T::zero()
+    }
+}
+
+impl<T> One for Point2D<T>
+where
+    T: Num + Bounded + Ord + PartialOrd + Copy + Default + Hash,
+{
+    fn one() -> Self {
+        Self::mono(T::one())
+    }
+}
+
+impl<T> Neg for Point2D<T>
+where
+    T: Num + Signed + Bounded + Ord + PartialOrd + Copy + Default + Hash,
+{
+    type Output = Self;
+
+    fn neg(mut self) -> Self::Output {
+        self.x = -self.x;
+        self.y = -self.y;
+        self
     }
 }
 

@@ -25,6 +25,7 @@ publish = ["ancalagon"]
 rust-version = "1.97"
 
 [workspace.dependencies]
+fraction = "0.17"
 nom = "7.1"
 num = "0.4"
 rustc-hash = "2.0.0"

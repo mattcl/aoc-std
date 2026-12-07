@@ -17,6 +17,7 @@ pub mod bucket_queue;
 pub mod char_set;
 pub mod grid;
 pub mod int_vec;
+pub mod matrix;
 pub mod point_grid;
 
 pub use bitset::BitSet;

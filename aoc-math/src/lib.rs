@@ -1,3 +1,5 @@
+pub mod linear;
+
 pub trait ModInv {
     fn mod_inv(&self, m: Self) -> Self;
 }

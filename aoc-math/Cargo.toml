@@ -1,9 +1,13 @@
 [package]
 name = "aoc-math"
-version = "0.1.1"
+version = "0.1.2"
 authors.workspace = true
 edition.workspace = true
 publish.workspace = true
 rust-version.workspace = true
 
 [dependencies]
+aoc-collections = { path = "../aoc-collections", version = "0.4", registry = "ancalagon" }
+fraction = { workspace = true }
+num = { workspace = true }
+thiserror = { workspace = true }
